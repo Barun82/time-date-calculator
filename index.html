@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4c00ff">
+  <meta name="description" content="Calculate time & date easily and track your history">
+  <title>Time & Date Calculator</title>
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlRpbWUgRGlmZmVyZW5jZSBDYWxjdWxhdG9yIiwKICAic2hvcnRfbmFtZSI6ICJUaW1lIENhbGMiLAogICJkZXNjcmlwdGlvbiI6ICJDYWxjdWxhdGUgdGltZSBkaWZmZXJlbmNlcyBlYXNpbHkiLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzRjMDBmZiIsCiAgInRoZW1lX2NvbG9yIjogIiM0YzAwZmYiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSGRwWkhSb1BTSXhPVElpSUdobGFXZG9kRDBpTVRreUlqNDhjbVZqZENCM2FXUjBhRDBpTVRreUlpQm9aV2xuYUhROUlqRTVNaUlnWm1sc2JEMGlJelJqTURCbVppSXZQanh3WVhSb0lHUTlJazB4TURBZ09EWWdRVEUwSURFMElEQWdNQ0F3SURFd01DQkJNVFFnTVRRZ01DQXdJREFnTVRBd0lEZzJJRm9pSUdacGJHdzlJbmRvYVhSbElpOCtQQzkwWlhoMFBqd3ZjM1puUGc9PSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0kxTVRJaUlHaGxhV2RvZEQwaU5URXlJajQ4Y21WamRDQjNhV1IwYUQwaU5URXlJaUJvWldsbmFIUTlJalV4TWlJZ1ptbHNiRDBpSXpSak1EQm1aaUl2UGp4d1lYUm9JR1E5SWsweU5UWWdNVEkySUVFeE1EZ2dNVEE0SURBZ01DQXdJREl6TmlBNE1DQkJNVEE0SURFd09DQXdJREFnTUNBeU5UWWdNVEkySUZvaUlHWnBiR3c5SW5kb2FYUmxJaTgrUEM5MFpYaDBQand2YzNabkxnPT0iLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4c00ff, #ff0066, #00ffcc);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .install-banner {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .install-banner p {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .install-banner button {
+      background-color: #00cc88;
+      padding: 8px 16px;
+      width: auto;
+      margin: 5px;
+    }
+
+    .install-banner button:hover {
+      background-color: #00ff99;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: red;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #009acb;
+      color: black;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .button-group button {
+      flex: 1;
+    }
+
+    #clearHistoryBtn {
+      background-color: #ff6b6b;
+    }
+    
+
+    #clearHistoryBtn:hover {
+      background-color: #009acb;
+      color: black;
+    }
+
+    .result, .history {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 1rem;
+      word-wrap: break-word;
+    }
+
+    .history h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    li {
+      background: transparent;
+      border: 1px solid white;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    
+    li:hover {
+      background: lightpink;
+      color: black;
+      transform: translateX(5px);
+    }
+
+    .empty-history {
+      color: rgba(255, 255, 255, 0.7);
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 480px) {
+      h2 { font-size: 1.3rem; }
+      input, button { font-size: 0.9rem; padding: 10px; }
+      .result, .history { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>⏱️ Time & Date Calculator</h2>
+
+    <div class="install-banner" id="installBanner">
+      <p>📱 Install this app for quick access!</p>
+      <button onclick="installApp()">Install App</button>
+      <button onclick="dismissInstallBanner()" style="background-color: rgba(255,255,255,0.3);">Maybe Later</button>
+    </div>
+
+    <!-- Mode Selector -->
+    <div class="button-group" style="margin-bottom: 15px;">
+      <button id="timeModeBtn" onclick="switchMode('time')" style="background-color: #009acb;">⏱️ Time Calculator</button>
+      <button id="dateModeBtn" onclick="switchMode('date')" style="background-color: rgba(255,255,255,0.3);">📅 Date Calculator</button>
+    </div>
+
+    <!-- Time Calculator Section -->
+    <div id="timeSection">
+      <label for="startTime">Start Time:</label>
+      <input type="time" id="startTime">
+
+      <label for="endTime">End Time:</label>
+      <input type="time" id="endTime">
+
+      <button onclick="calculateDifference()">Calculate Time </button>
+    </div>
+
+    <!-- Date Calculator Section -->
+    <div id="dateSection" style="display: none;">
+      <label for="startDate">Start Date:</label>
+      <input type="date" id="startDate">
+
+      <label for="endDate">End Date:</label>
+      <input type="date" id="endDate">
+
+      <button onclick="calculateDateDifference()">Calculate Date </button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <div class="history">
+      <h3 id="historyTitle">📋 Calculation History</h3>
+      <ul id="historyList"></ul>
+      <button id="clearHistoryBtn" onclick="clearHistory()" style="margin-top: 10px;">Clear History</button>
+    </div>
+  </div>
+
+  <script>
+    // In-memory storage (no localStorage)
+    let history = [];
+    let deferredPrompt = null;
+    let currentMode = 'time'; // 'time' or 'date'
+
+    // Switch between time and date calculator
+    function switchMode(mode) {
+      currentMode = mode;
+      const timeSection = document.getElementById('timeSection');
+      const dateSection = document.getElementById('dateSection');
+      const timeModeBtn = document.getElementById('timeModeBtn');
+      const dateModeBtn = document.getElementById('dateModeBtn');
+      const historyTitle = document.getElementById('historyTitle');
+      
+      if (mode === 'time') {
+        timeSection.style.display = 'block';
+        dateSection.style.display = 'none';
+        timeModeBtn.style.backgroundColor = '#009acb';
+        dateModeBtn.style.backgroundColor = 'rgba(255,255,255,0.3)';
+        historyTitle.textContent = '📋 Time Calculation History';
+      } else {
+        timeSection.style.display = 'none';
+        dateSection.style.display = 'block';
+        timeModeBtn.style.backgroundColor = 'rgba(255,255,255,0.3)';
+        dateModeBtn.style.backgroundColor = '#009acb';
+        historyTitle.textContent = '📋 Date Calculation History';
+      }
+      
+      document.getElementById('result').textContent = '';
+      displayHistory(history.filter(h => h.type === mode));
+    }
+
+    // PWA Install functionality
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').style.display = 'block';
+    });
+
+    async function installApp() {
+      if (!deferredPrompt) {
+        alert('Installation is not available on this device/browser.');
+        return;
+      }
+      
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      
+      if (outcome === 'accepted') {
+        console.log('App installed');
+      }
+      
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    }
+
+    function dismissInstallBanner() {
+      document.getElementById('installBanner').style.display = 'none';
+    }
+
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        const swCode = `
+          self.addEventListener('install', (e) => {
+            self.skipWaiting();
+          });
+          
+          self.addEventListener('activate', (e) => {
+            self.clients.claim();
+          });
+          
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request));
+          });
+        `;
+        
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        
+        navigator.serviceWorker.register(swUrl).catch(() => {
+          console.log('Service Worker registration failed');
+        });
+      });
+    }
+
+    function displayHistory(historyData) {
+      const historyList = document.getElementById('historyList');
+      
+      if (historyData.length === 0) {
+        historyList.innerHTML = '<li class="empty-history">No calculations yet</li>';
+        return;
+      }
+      
+      historyList.innerHTML = historyData
+        .map(item => {
+          if (item.type === 'time') {
+            return `<li>${new Date(item.date).toLocaleString()} - Start: ${item.start}, End: ${item.end}, Diff: ${item.diff}</li>`;
+          } else {
+            return `<li>${new Date(item.date).toLocaleString()} - From: ${item.start}, To: ${item.end}, Diff: ${item.diff}</li>`;
+          }
+        })
+        .join('');
+    }
+
+    displayHistory(history);
+
+    function calculateDifference() {
+      const start = document.getElementById('startTime').value;
+      const end = document.getElementById('endTime').value;
+      const result = document.getElementById('result');
+
+      if (!start || !end) {
+        result.textContent = '⚠️ Please enter both times.';
+        result.style.color = '#ffeb3b';
+        return;
+      }
+
+      const startParts = start.split(':');
+      const endParts = end.split(':');
+
+      let startMinutes = parseInt(startParts[0]) * 60 + parseInt(startParts[1]);
+      let endMinutes = parseInt(endParts[0]) * 60 + parseInt(endParts[1]);
+
+      if (endMinutes < startMinutes) {
+        endMinutes += 24 * 60;
+      }
+
+      const diffMinutes = endMinutes - startMinutes;
+      const hours = Math.floor(diffMinutes / 60);
+      const minutes = diffMinutes % 60;
+
+      const diffText = `${hours} hour(s) and ${minutes} minute(s)`;
+      result.textContent = `⏰ Time difference: ${diffText}`;
+      result.style.color = '#00ff88';
+
+      const now = new Date();
+      history.unshift({ type: 'time', date: now.toISOString(), start, end, diff: diffText });
+      
+      // Keep only last 50 calculations in memory
+      if (history.length > 50) {
+        history = history.slice(0, 50);
+      }
+      
+      displayHistory(history.filter(h => h.type === 'time'));
+    }
+
+    function calculateDateDifference() {
+      const start = document.getElementById('startDate').value;
+      const end = document.getElementById('endDate').value;
+      const result = document.getElementById('result');
+
+      if (!start || !end) {
+        result.textContent = '⚠️ Please enter both dates.';
+        result.style.color = '#ffeb3b';
+        return;
+      }
+
+      const startDate = new Date(start);
+      const endDate = new Date(end);
+
+      // Calculate difference in milliseconds
+      const diffTime = Math.abs(endDate - startDate);
+      
+      // Calculate days
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      // Calculate years, months, and days
+      let years = endDate.getFullYear() - startDate.getFullYear();
+      let months = endDate.getMonth() - startDate.getMonth();
+      let days = endDate.getDate() - startDate.getDate();
+
+      // Adjust for negative values
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(endDate.getFullYear(), endDate.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      // Calculate weeks
+      const weeks = Math.floor(diffDays / 7);
+      const remainingDays = diffDays % 7;
+
+      let diffText = '';
+      if (years > 0 || months > 0) {
+        diffText = `${years} year(s), ${months} month(s), ${days} day(s)`;
+      } else if (weeks > 0) {
+        diffText = `${weeks} week(s) and ${remainingDays} day(s)`;
+      } else {
+        diffText = `${diffDays} day(s)`;
+      }
+      
+      result.innerHTML = `📅 Date difference:<br>
+        <strong>${diffText}</strong><br>
+        <span style="font-size: 0.9em; opacity: 0.8;">Total: ${diffDays} day(s) | ${weeks} week(s) | ${(diffDays/30).toFixed(1)} month(s)</span>`;
+      result.style.color = '#00ff88';
+
+      const now = new Date();
+      const shortDiff = diffDays === 1 ? '1 day' : `${diffDays} days`;
+      history.unshift({ 
+        type: 'date', 
+        date: now.toISOString(), 
+        start: start, 
+        end: end, 
+        diff: shortDiff
+      });
+      
+      // Keep only last 50 calculations in memory
+      if (history.length > 50) {
+        history = history.slice(0, 50);
+      }
+      
+      displayHistory(history.filter(h => h.type === 'date'));
+    }
+
+    function clearHistory() {
+      const resultDiv = document.getElementById('result');
+      
+      const filteredHistory = history.filter(h => h.type === currentMode);
+      
+      if (filteredHistory.length === 0) {
+        resultDiv.textContent = 'ℹ️ History is already empty!';
+        resultDiv.style.color = '#ffeb3b';
+        return;
+      }
+      
+      const userConfirmed = window.confirm(`Are you sure you want to clear all ${currentMode} calculation history?`);
+      
+      if (userConfirmed) {
+        history = history.filter(h => h.type !== currentMode);
+        displayHistory(history.filter(h => h.type === currentMode));
+        resultDiv.textContent = '✅ History cleared successfully!';
+        resultDiv.style.color = '#00ff88';
+        
+        // Clear the success message after 3 seconds
+        setTimeout(() => {
+          resultDiv.textContent = '';
+        }, 3000);
+      }
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        if (currentMode === 'time') {
+          calculateDifference();
+        } else {
+          calculateDateDifference();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
